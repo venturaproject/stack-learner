@@ -82,9 +82,12 @@ export function AverageSteps() {
               defaultIndex={2}
               content={
                 <ChartTooltipContent
-                  hideIndicator
-                  labelFormatter={(value) => {
-                    return new Date(value).toLocaleDateString("en-US", {
+                   hideIndicator
+                   labelFormatter={(value) => {
+                     if (typeof value !== "string" && typeof value !== "number") {
+                       return ""
+                     }
+                     return new Date(value).toLocaleDateString("en-US", {
                       day: "numeric",
                       month: "long",
                       year: "numeric",

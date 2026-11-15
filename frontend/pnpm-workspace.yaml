@@ -16,5 +16,7 @@ overrides:
   react-router: '7.18.2'
   shell-quote: '>=1.9.0'
   source-map-js: '>=1.2.2'
+  tldts: '>=7.5.4'
+  tldts-core: '>=7.5.4'
   vite: '>=8.1.6'
   zod: '>=4.6.6'

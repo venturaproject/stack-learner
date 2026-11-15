@@ -111,6 +111,9 @@ export  function Resting() {
                 <ChartTooltipContent
                   indicator="line"
                   labelFormatter={(value) => {
+                    if (typeof value !== "string" && typeof value !== "number") {
+                      return ""
+                    }
                     return new Date(value).toLocaleDateString("en-US", {
                       day: "numeric",
                       month: "long",

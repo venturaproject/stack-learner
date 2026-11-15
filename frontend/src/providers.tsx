@@ -1,6 +1,5 @@
 import * as React from "react"
 import {QueryClientProvider} from "@tanstack/react-query"
-import {HelmetProvider} from "react-helmet-async"
 import {Toaster} from "@/components/ui/toaster"
 import {Toaster as SonnerToaster} from "sonner"
 import {TooltipProvider} from "@/components/ui/tooltip"
@@ -12,32 +11,30 @@ import {I18nProvider} from "@/i18n/context"
 
 export function Providers({children}: {children: React.ReactNode}) {
   return (
-    <HelmetProvider>
-      <NuqsAdapter>
-        <QueryClientProvider client={queryClient}>
-          <I18nProvider>
-            <SearchProvider>
-              <ThemeProvider
-                defaultTheme="light"
-                storageKey="app-ui-theme"
-              >
-                <TooltipProvider>{children}</TooltipProvider>
+    <NuqsAdapter>
+      <QueryClientProvider client={queryClient}>
+        <I18nProvider>
+          <SearchProvider>
+            <ThemeProvider
+              defaultTheme="light"
+              storageKey="app-ui-theme"
+            >
+              <TooltipProvider>{children}</TooltipProvider>
 
-                <Toaster/>
-                <SonnerToaster position="top-right" />
-              </ThemeProvider>
-            </SearchProvider>
-          </I18nProvider>
+              <Toaster/>
+              <SonnerToaster position="top-right" />
+            </ThemeProvider>
+          </SearchProvider>
+        </I18nProvider>
 
-          {/* Devtools — only in development */}
-          {import.meta.env.DEV && (
-            <React.Suspense fallback={null}>
-              <DevTools />
-            </React.Suspense>
-          )}
-        </QueryClientProvider>
-      </NuqsAdapter>
-    </HelmetProvider>
+        {/* Devtools — only in development */}
+        {import.meta.env.DEV && (
+          <React.Suspense fallback={null}>
+            <DevTools />
+          </React.Suspense>
+        )}
+      </QueryClientProvider>
+    </NuqsAdapter>
   )
 }
 

@@ -79,8 +79,10 @@ export function PieChartDemo() {
                 className="fill-background"
                 stroke="none"
                 fontSize={12}
-                formatter={(value: keyof typeof chartConfig) =>
-                  chartConfig[value]?.label
+                formatter={(value) =>
+                  typeof value === "string"
+                    ? chartConfig[value as keyof typeof chartConfig]?.label ?? value
+                    : value
                 }
               />
             </Pie>

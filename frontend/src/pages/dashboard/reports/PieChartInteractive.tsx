@@ -2,7 +2,6 @@
 
 import * as React from "react"
 import { Label, Pie, PieChart, Sector } from "recharts"
-import { PieSectorDataItem } from "recharts/types/polar/Pie"
 
 import {
   Card,
@@ -141,20 +140,24 @@ export function PieChartInteractive() {
               nameKey="month"
               innerRadius={60}
               strokeWidth={5}
-              activeIndex={activeIndex}
-              activeShape={({
-                              outerRadius = 0,
-                              ...props
-                            }: PieSectorDataItem) => (
-                <g>
-                  <Sector {...props} outerRadius={outerRadius + 10} />
-                  <Sector
-                    {...props}
-                    outerRadius={outerRadius + 25}
-                    innerRadius={outerRadius + 12}
-                  />
-                </g>
-              )}
+              shape={({ index, outerRadius = 0, ...props }) => {
+                const isSelected = index === activeIndex
+                return (
+                  <g>
+                    <Sector
+                      {...props}
+                      outerRadius={outerRadius + (isSelected ? 10 : 0)}
+                    />
+                    {isSelected && (
+                      <Sector
+                        {...props}
+                        outerRadius={outerRadius + 25}
+                        innerRadius={outerRadius + 12}
+                      />
+                    )}
+                  </g>
+                )
+              }}
             >
               <Label
                 content={({ viewBox }) => {

@@ -78,6 +78,7 @@ export function BarChartActive() {
               }
             />
             <ChartTooltip
+              defaultIndex={2}
               cursor={false}
               content={<ChartTooltipContent hideLabel />}
             />
@@ -85,7 +86,6 @@ export function BarChartActive() {
               dataKey="visitors"
               strokeWidth={2}
               radius={8}
-              activeIndex={2}
               activeBar={({ ...props }) => {
                 return (
                   <Rectangle

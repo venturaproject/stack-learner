@@ -1,6 +1,6 @@
 import {Card, CardContent, CardDescription, CardHeader, CardTitle} from "@/components/ui/card";
 import {ChartContainer} from "@/components/ui/chart";
-import {Bar, BarChart, Rectangle, XAxis} from "recharts";
+import {Bar, BarChart, Rectangle, Tooltip, XAxis} from "recharts";
 
 export function ActiveEnergy() {
   return (
@@ -66,12 +66,12 @@ export function ActiveEnergy() {
               },
             ]}
           >
+            <Tooltip defaultIndex={6} content={() => null} cursor={false} />
             <Bar
               dataKey="calories"
               fill="var(--color-calories)"
               radius={2}
               fillOpacity={0.2}
-              activeIndex={6}
               activeBar={<Rectangle fillOpacity={0.8} />}
             />
             <XAxis
