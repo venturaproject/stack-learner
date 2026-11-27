@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="doc/header.png" alt="Learner — multi-organization learning platform" width="100%" />
+  <img src="doc/header.png?v=038ff22" alt="Learner — multi-organization learning platform" width="100%" />
 </p>
 
 <h1 align="center">Learner</h1>
